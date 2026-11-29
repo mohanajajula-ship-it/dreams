@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dreamscape — Convert Dreams into Worlds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#090A14',
+            indigoGlow: '#6366F1',
+            violetGlow: '#A855F7',
+            starlight: '#FBBF24',
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Cormorant Garamond', 'serif'],
+            editorial: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 18s linear infinite',
+            'float': 'float 7s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090A14;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(15, 17, 34, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.25s ease;
+    }
+
+    .glass-pill:hover {
+      border-color: rgba(168, 85, 247, 0.5);
+      background: rgba(99, 102, 241, 0.12);
+    }
+
+    .glass-pill.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(168, 85, 247, 0.32));
+      border-color: #A855F7;
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.28);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366F1, #A855F7, #FBBF24);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #F8FAFC;
+      border: 2px solid #A855F7;
+      margin-top: -6px;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #FFFFFF 15%, #C4B5FD 55%, #FBBF24 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090A14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E213A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366F1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violetGlow/40 selection:text-white">
+
+  <!-- Ambient Background Radial Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 left-1/4 w-[540px] h-[540px] rounded-full bg-indigoGlow/15 blur-[140px] animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-violetGlow/15 blur-[140px] animate-pulse-slow"></div>
+    <div class="absolute bottom-0 left-10 w-[420px] h-[420px] rounded-full bg-starlight/10 blur-[150px]"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-void/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigoGlow via-violetGlow to-starlight p-[1px] shadow-lg shadow-violetGlow/20">
+          <div class="w-full h-full rounded-[11px] bg-void flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4 text-starlight group-hover:rotate-12 transition-transform"></i>
+          </div>
+        </div>
+        <div>
+          <span class="font-serif text-lg font-semibold tracking-wider text-white">DREAMSCAPE</span>
+          <span class="hidden sm:inline-block text-[11px] uppercase tracking-[0.2em] text-slate-400 ml-2 border-l border-white/15 pl-2">Convert Dreams into Worlds</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#studio" class="hover:text-white transition-colors">World Studio</a>
+        <a href="#archive" class="hover:text-white transition-colors">Dream Archive</a>
+        <a href="#codex" class="hover:text-white transition-colors">Explore Lore</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#studio" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigoGlow to-violetGlow hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigoGlow/25 transition-all">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>Create World</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Interactive Starfield / Nebula Canvas -->
+  <section class="relative min-h-[82vh] flex items-center justify-center overflow-hidden border-b border-white/10">
+    <canvas id="nebula-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-void/20 via-transparent to-void z-0 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-medium text-indigo-200 mb-6">
+        <span class="w-2 h-2 rounded-full bg-starlight animate-ping"></span>
+        <span>Oneiric Cartography Engine v2.6</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] text-gradient mb-6">
+        Every dream is an unmapped realm.
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300/90 leading-relaxed mb-10">
+        Transcribe fleeting midnight fragments, recurring symbols, and half-remembered emotions into living worlds complete with geography, laws of reality, inhabitants, and visual prompts.
+      </p>
+
+      <!-- Hero Quick-Start Input -->
+      <div class="glass-card rounded-2xl p-2.5 sm:p-3 max-w-2xl mx-auto shadow-2xl shadow-indigoGlow/15">
+        <form id="hero-quick-form" class="flex flex-col sm:flex-row gap-2.5">
+          <div class="flex-1 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-void/70 border border-white/10 focus-within:border-violetGlow/70 transition-colors">
+            <i data-lucide="moon-star" class="w-5 h-5 text-violetGlow shrink-0"></i>
+            <input
+              id="hero-dream-input"
+              type="text"
+              placeholder="e.g., Walking across a glass ocean under two silver moons toward a sunken library..."
+              class="w-full bg-transparent text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigoGlow via-violetGlow to-purple-600 hover:brightness-110 text-white shadow-lg shadow-violetGlow/30 flex items-center justify-center gap-2 shrink-0 transition-all cursor-pointer"
+          >
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+            <span>Manifest World</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick Sample Prompts -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
+        <span class="text-slate-500 mr-1">Try a fragment:</span>
+        <button type="button" data-sample="An endless train station suspended in golden clouds where clocks run backwards" class="sample-trigger px-3 py-1 rounded-full glass-pill hover:text-white cursor-pointer">
+          "Cloud train station &amp; backward clocks"
+        </button>
+        <button type="button" data-sample="A bioluminescent forest where rain falls upward and whispers forgotten memories" class="sample-trigger px-3 py-1 rounded-full glass-pill hover:text-white cursor-pointer">
+          "Upward rain in a glowing forest"
+        </button>
+        <button type="button" data-sample="A mirrored desert city inhabited by porcelain automatons guarding a sleeping sun" class="sample-trigger px-3 py-1 rounded-full glass-pill hover:text-white cursor-pointer">
+          "Mirrored desert &amp; sleeping sun"
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Dream-to-World Studio -->
+  <section id="studio" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] text-starlight font-semibold">Dream-to-World Studio</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Cartography Chamber</h2>
+      </div>
+      <p class="text-sm text-slate-400 max-w-md">
+        Feed the engine raw dream imagery, tune the metaphysical sliders, and crystallize a complete world dossier.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Input Controls -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 space-y-6">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="dream-textarea" class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+              <i data-lucide="feather" class="w-4 h-4 text-violetGlow"></i>
+              Raw Dream Narrative &amp; Symbols
+            </label>
+            <button id="random-dream-btn" type="button" class="text-xs text-indigo-300 hover:text-starlight flex items-center gap-1 transition-colors cursor-pointer">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span>Inspire me</span>
+            </button>
+          </div>
+          <textarea
+            id="dream-textarea"
+            rows="5"
+            placeholder="Describe what you saw, heard, or felt... (e.g., I was climbing a spiral staircase made of salt crystals inside a hollow lighthouse while giant whales swam through the fog outside.)"
+            class="w-full rounded-2xl bg-void/80 border border-white/10 focus:border-violetGlow/70 p-4 text-sm text-slate-100 placeholder-slate-500 leading-relaxed focus:outline-none transition-colors"
+          >I was walking across a shallow mirror-black sea under three violet moons, carrying a brass lantern that illuminated sunken clocktowers beneath the water.</textarea>
+        </div>
+
+        <!-- Mood & Atmosphere Tags -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-200 mb-2.5 flex items-center gap-2">
+            <i data-lucide="cloud-moon" class="w-4 h-4 text-indigoGlow"></i>
+            Atmosphere &amp; Emotional Resonance
+          </label>
+          <div id="mood-tags" class="flex flex-wrap gap-2">
+            <button type="button" data-mood="Lucid" class="mood-btn glass-pill active px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Lucid</button>
+            <button type="button" data-mood="Liminal" class="mood-btn glass-pill active px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Liminal</button>
+            <button type="button" data-mood="Surreal" class="mood-btn glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Surreal</button>
+            <button type="button" data-mood="Melancholic" class="mood-btn glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Melancholic</button>
+            <button type="button" data-mood="Cosmic" class="mood-btn glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Cosmic</button>
+            <button type="button" data-mood="Eerie" class="mood-btn glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Eerie</button>
+            <button type="button" data-mood="Euphoric" class="mood-btn glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Euphoric</button>
+          </div>
+        </div>
+
+        <!-- World Tone Sliders -->
+        <div class="space-y-5 pt-2 border-t border-white/10">
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-2">
+              <span class="text-indigo-300">Grounded Realism</span>
+              <span id="surrealism-label" class="text-starlight font-semibold">68% Surreal</span>
+              <span class="text-violet-300">High Surrealism</span>
+            </div>
+            <input id="surrealism-slider" type="range" min="0" max="100" value="68" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-2">
+              <span class="text-emerald-300">Peaceful Sanctuary</span>
+              <span id="peril-label" class="text-starlight font-semibold">42% Tension</span>
+              <span class="text-rose-300">Perilous Abyss</span>
+            </div>
+            <input id="peril-slider" type="range" min="0" max="100" value="42" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Generate CTA -->
+        <button
+          id="generate-btn"
+          type="button"
+          class="w-full py-4 rounded-2xl font-semibold text-sm tracking-wide bg-gradient-to-r from-indigoGlow via-violetGlow to-purple-600 hover:brightness-110 text-white shadow-xl shadow-violetGlow/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+        >
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <span>Generate Dreamscape</span>
+        </button>
+      </div>
+
+      <!-- Right Column: Output World Dossier (Bento Grid) -->
+      <div class="lg:col-span-7 relative">
+        <!-- Ethereal Loading Overlay -->
+        <div id="loading-overlay" class="hidden absolute inset-0 z-20 glass-card rounded-3xl flex flex-col items-center justify-center p-8 text-center">
+          <div class="relative w-20 h-20 mb-5">
+            <div class="absolute inset-0 rounded-full border-2 border-indigoGlow/30 border-t-starlight animate-spin"></div>
+            <div class="absolute inset-2 rounded-full border-2 border-violetGlow/30 border-b-violetGlow animate-spin-slow"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <i data-lucide="orbit" class="w-7 h-7 text-starlight animate-pulse"></i>
+            </div>
+          </div>
+          <p class="font-serif text-xl text-white tracking-wide">Weaving Subconscious Architecture...</p>
+          <p id="loading-subtext" class="text-xs text-slate-400 mt-2">Distilling symbols into topography and laws of physics</p>
+        </div>
+
+        <!-- Dossier Bento Container -->
+        <div id="world-dossier" class="space-y-5 fade-up">
+          <!-- Header Card: World Title, Epithet & Actions -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-violetGlow/20 via-indigoGlow/10 to-transparent rounded-bl-full pointer-events-none"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div id="dossier-badges" class="flex flex-wrap gap-2"></div>
+              <div class="flex items-center gap-2">
+                <button id="remix-btn" type="button" title="Remix World" class="px-3 py-1.5 rounded-xl glass-pill text-xs font-medium text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-violetGlow"></i>
+                  <span>Remix</span>
+                </button>
+                <button id="export-md-btn" type="button" title="Export as Markdown" class="px-3 py-1.5 rounded-xl glass-pill text-xs font-medium text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="download" class="w-3.5 h-3.5 text-indigoGlow"></i>
+                  <span>.MD</span>
+                </button>
+                <button id="save-archive-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-starlight/15 border border-starlight/40 hover:bg-starlight/25 text-xs font-semibold text-starlight flex items-center gap-1.5 transition-all cursor-pointer">
+                  <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                  <span>Save to Archive</span>
+                </button>
+              </div>
+            </div>
+
+            <h3 id="world-title" class="font-serif text-2xl sm:text-4xl font-bold text-white tracking-tight"></h3>
+            <p id="world-epithet" class="font-editorial italic text-lg sm:text-xl text-starlight/90 mt-1"></p>
+            <p id="world-overview" class="text-sm text-slate-300 leading-relaxed mt-4"></p>
+          </div>
+
+          <!-- Bento Grid Middle Row: Visual Preview + Geography + Laws -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Visual Preview Card -->
+            <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold flex items-center gap-1.5">
+                    <i data-lucide="image" class="w-3.5 h-3.5 text-starlight"></i>
+                    Astral Vision Preview
+                  </span>
+                  <span id="world-seed-tag" class="text-[11px] font-mono text-slate-500"></span>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden border border-white/10 aspect-[16/10] bg-void">
+                  <canvas id="world-art-canvas" width="640" height="400" class="w-full h-full object-cover"></canvas>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/10">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[11px] uppercase tracking-wider text-indigo-300 font-semibold">Midjourney / DALL·E Prompt</span>
+                  <button id="copy-prompt-btn" type="button" class="text-xs text-starlight hover:underline flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span id="copy-prompt-label">Copy prompt</span>
+                  </button>
+                </div>
+                <p id="image-prompt-text" class="text-xs text-slate-400 bg-void/70 rounded-xl p-3 border border-white/5 font-mono leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Geography & Laws Column -->
+            <div class="space-y-5">
+              <div class="glass-card rounded-3xl p-5">
+                <h4 class="text-xs uppercase tracking-widest text-indigo-300 font-semibold flex items-center gap-2 mb-2.5">
+                  <i data-lucide="mountain-snow" class="w-4 h-4 text-indigoGlow"></i>
+                  Geography &amp; Atmosphere
+                </h4>
+                <p id="world-geography" class="text-sm text-slate-300 leading-relaxed"></p>
+              </div>
+
+              <div class="glass-card rounded-3xl p-5">
+                <h4 class="text-xs uppercase tracking-widest text-violet-300 font-semibold flex items-center gap-2 mb-2.5">
+                  <i data-lucide="hourglass" class="w-4 h-4 text-violetGlow"></i>
+                  Laws of Reality
+                </h4>
+                <ul id="world-laws" class="space-y-2 text-sm text-slate-300"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Grid Bottom Row: Inhabitants & 3 Key Landmarks -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div class="md:col-span-5 glass-card rounded-3xl p-5">
+              <h4 class="text-xs uppercase tracking-widest text-starlight font-semibold flex items-center gap-2 mb-3">
+                <i data-lucide="users" class="w-4 h-4 text-starlight"></i>
+                Inhabitants &amp; Factions
+              </h4>
+              <div id="world-inhabitants" class="space-y-3"></div>
+            </div>
+
+            <div class="md:col-span-7 glass-card rounded-3xl p-5">
+              <h4 class="text-xs uppercase tracking-widest text-emerald-300 font-semibold flex items-center gap-2 mb-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
+                Key Landmarks Born from Symbols
+              </h4>
+              <div id="world-landmarks" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Dream Archive Gallery -->
+  <section id="archive" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] text-violetGlow font-semibold">Curated &amp; Saved Realms</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">The Dream Archive</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" data-filter="all" class="archive-filter glass-pill active px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer">All Realms</button>
+        <button type="button" data-filter="Lucid" class="archive-filter glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Lucid</button>
+        <button type="button" data-filter="Liminal" class="archive-filter glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Liminal</button>
+        <button type="button" data-filter="Cosmic" class="archive-filter glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 cursor-pointer">Cosmic</button>
+      </div>
+    </div>
+
+    <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- Oneiric Lore / How It Works Section -->
+  <section id="codex" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+    <div class="glass-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="w-10 h-10 rounded-xl bg-indigoGlow/20 border border-indigoGlow/40 flex items-center justify-center mb-4">
+          <i data-lucide="eye" class="w-5 h-5 text-indigo-300"></i>
+        </div>
+        <h3 class="font-serif text-lg font-semibold text-white mb-2">1. Symbol Extraction</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Every recurring object in a dream—mirrors, staircases, tides, clocks, or forgotten trains—becomes a foundational landmark or physical law.
+        </p>
+      </div>
+      <div>
+        <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-violetGlow/40 flex items-center justify-center mb-4">
+          <i data-lucide="sliders" class="w-5 h-5 text-violet-300"></i>
+        </div>
+        <h3 class="font-serif text-lg font-semibold text-white mb-2">2. Metaphysical Calibration</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Shift the fabric of reality between grounded architectural mystery and unbridled surrealist cosmology with real-time tone sliders.
+        </p>
+      </div>
+      <div>
+        <div class="w-10 h-10 rounded-xl bg-starlight/20 border border-starlight/40 flex items-center justify-center mb-4">
+          <i data-lucide="book-open" class="w-5 h-5 text-starlight"></i>
+        </div>
+        <h3 class="font-serif text-lg font-semibold text-white mb-2">3. Export &amp; Worldbuild</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Save realms to your personal Dream Archive, export structured Markdown dossiers for novels or tabletop RPGs, and copy art prompts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-10 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-starlight"></i>
+        <span class="font-serif text-slate-300 tracking-wider">DREAMSCAPE</span>
+        <span>— Convert Dreams into Worlds</span>
+      </div>
+      <p>Crafted for lucid dreamers, storytellers, and nocturnal worldbuilders.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 glass-card px-4 py-3 rounded-2xl border border-starlight/40 flex items-center gap-2.5 text-sm text-white shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-starlight"></i>
+    <span id="toast-message">Saved to Dream Archive</span>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // ==========================================
+    // 1. INTERACTIVE STARFIELD & NEBULA CANVAS
+    // ==========================================
+    (function initNebulaCanvas() {
+      const canvas = document.getElementById('nebula-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [];
+      let mouse = { x: null, y: null };
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        particles = [];
+        const count = Math.min(130, Math.floor((width * height) / 9000));
+        const palette = ['#FFFFFF', '#C4B5FD', '#818CF8', '#FBBF24', '#E879F9'];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.9 + 0.4,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22,
+            alpha: Math.random() * 0.75 + 0.2,
+            twinkle: Math.random() * 0.02 + 0.005,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      canvas.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle nebula gradients
+        const g1 = ctx.createRadialGradient(width * 0.28, height * 0.35, 10, width * 0.28, height * 0.35, width * 0.45);
+        g1.addColorStop(0, 'rgba(99, 102, 241, 0.14)');
+        g1.addColorStop(1, 'rgba(9, 10, 20, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, width, height);
+
+        const g2 = ctx.createRadialGradient(width * 0.72, height * 0.55, 10, width * 0.72, height * 0.55, width * 0.4);
+        g2.addColorStop(0, 'rgba(168, 85, 247, 0.13)');
+        g2.addColorStop(1, 'rgba(9, 10, 20, 0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha += p.twinkle;
+          if (p.alpha > 0.95 || p.alpha < 0.15) p.twinkle *= -1;
+
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.fill();
+
+          // Constellation lines near mouse
+          if (mouse.x !== null) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = 'rgba(251, 191, 36, ' + (1 - dist / 130) * 0.35 + ')';
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+    })();
+
+    // ==========================================
+    // 2. CURATED ARCHIVE & WORLDBUILDING ENGINE
+    // ==========================================
+    const CURATED_WORLDS = [
+      {
+        id: 'vespera-salt-glass',
+        title: 'Vespera',
+        epithet: 'The Salt-Glass Archipelago',
+        seed: 'DRM-8841',
+        dreamInput: 'I was walking across a shallow mirror-black sea under three violet moons, carrying a brass lantern that illuminated sunken clocktowers beneath the water.',
+        moods: ['Lucid', 'Liminal'],
+        surrealism: 68,
+        peril: 42,
+        palette: ['#6366F1', '#A855F7', '#FBBF24'],
+        overview: 'An endless tidal basin of ankle-deep obsidian brine where drowned cathedrals and brass observatories protrude like crystallized ribs beneath three overlapping violet moons.',
+        geography: 'Mirror-still salt flats stretch toward a horizon blurred by silver mist. At low tide, translucent walkways of fused sea-glass emerge between sunken bell towers, smelling sharply of ozone and wet iron.',
+        laws: [
+          'Chronological Tide: Time flows forward only while a brass flame burns nearby; in total darkness, minutes repeat in gentle seven-second loops.',
+          'Reflection Gravity: Anything reflected clearly in the water gains physical mass until the surface is disturbed by wind.',
+          'Acoustic Memory: Bells rung beneath the surface echo through the sky three nights later.'
+        ],
+        inhabitants: [
+          { name: 'The Lantern-Bearers', desc: 'Cloaked cartographers who wade across the flats carrying gimbaled oil lamps to keep trade routes anchored in linear time.' },
+          { name: 'Glasswrights of Oakhaven Spire', desc: 'Artisans who harvest solidified moonlight from tide pools to forge resonant lenses.' }
+        ],
+        landmarks: [
+          { name: 'The Sunken Horology', symbol: 'Sunken clocktowers', desc: 'A cathedral of interlocking bronze gears visible just inches beneath the brine, still ticking in slow-motion.' },
+          { name: 'Trilune Shoal', symbol: 'Three violet moons', desc: 'A circular atoll where three lunar shadows intersect, creating a permanent zone of zero gravity.' },
+          { name: 'The Wick-Keeper’s Pier', symbol: 'Brass lantern', desc: 'A mile-long boardwalk lit by ten thousand suspended lanterns that never consume their oil.' }
+        ],
+        imagePrompt: 'Surreal nocturnal fantasy landscape, ankle-deep mirror-black ocean reflecting three luminous violet moons, sunken gothic clocktowers glowing beneath translucent water, lone traveler holding a warm golden brass lantern, volumetric mist, cinematic lighting, 8k resolution --ar 16:9'
+      },
+      {
+        id: 'aurelia-station',
+        title: 'Terminus Aurelia',
+        epithet: 'The Cloud-Rail Viaducts',
+        seed: 'DRM-3092',
+        dreamInput: 'An endless train station suspended in golden clouds where clocks run backwards and departure boards list memories instead of cities.',
+        moods: ['Liminal', 'Melancholic'],
+        surrealism: 74,
+        peril: 28,
+        palette: ['#FBBF24', '#6366F1', '#38BDF8'],
+        overview: 'A sprawling Belle Époque railway concourse built atop marble viaducts floating through an eternal amber twilight sea of cumulus clouds.',
+        geography: 'Wrought-iron arches, brass ticket booths, and mossy stone platforms extend across miles of sky. Steam locomotives glide along tracks laid directly over solidified cumulonimbus ridges.',
+        laws: [
+          'Retrograde Schedules: Every station clock ticks counterclockwise; trains arrive before their passengers decide to travel.',
+          'Nostalgia Fare: Tickets cannot be bought with coin—only by trading a vivid childhood sensory memory at the brass turnstile.',
+          'Cloud Buoyancy: Stepping off a platform causes a slow, feather-light descent onto the lower cloud decks.'
+        ],
+        inhabitants: [
+          { name: 'The Velvet Conductors', desc: 'Porcelain-masked attendants who punch holes in paper tickets shaped like constellations.' },
+          { name: 'Platform Waiters', desc: 'Dreamers who lingered too long between connections and now tend rooftop gardens of silver tea-leaves.' }
+        ],
+        landmarks: [
+          { name: 'The Grand Solari Board', symbol: 'Departure boards of memories', desc: 'A towering mechanical split-flap display clattering softly as it spells out forgotten summers.' },
+          { name: 'Viaduct Nine-and-Three-Quarters', symbol: 'Endless train station', desc: 'An arched bridge vanishing into a golden storm front where sleeper cars drift uncoupled.' },
+          { name: 'The Reverse Pendulum', symbol: 'Backward clocks', desc: 'A forty-foot gilded astrolabe suspended over the central concourse.' }
+        ],
+        imagePrompt: 'Art nouveau train station suspended in glowing golden sunset clouds, brass steam locomotives on sky viaducts, giant backward-running celestial clock, warm starlight and indigo shadows, Studio Ghibli meets surrealist architecture, highly detailed --ar 16:9'
+      },
+      {
+        id: 'sylva-nocturne',
+        title: 'Lumenveil',
+        epithet: 'The Canopy of Ascending Rain',
+        seed: 'DRM-5174',
+        dreamInput: 'A bioluminescent forest where rain falls upward and whispers forgotten memories among giant silver-barked trees.',
+        moods: ['Cosmic', 'Euphoric'],
+        surrealism: 82,
+        peril: 22,
+        palette: ['#34D399', '#6366F1', '#A855F7'],
+        overview: 'An ancient nocturnal rainforest where droplets of liquid starlight rise from mossy roots into a canopy of translucent, nebula-veined leaves.',
+        geography: 'Colossal spiral-rooted trees stretch miles into a violet stratosphere. Rivers flow along upper branches while warm, luminescent mist rises continuously from the forest floor.',
+        laws: [
+          'Inverted Precipitation: Rain beads up from subterranean springs and ascends skyward, carrying faint whispered voices in each droplet.',
+          'Photosynthetic Song: Leaves emit harmonic chords whenever brushed by rising droplets, composing an ever-shifting forest symphony.',
+          'Weightless Ascent: Climbing becomes effortless after dusk as gravity softens near the canopy.'
+        ],
+        inhabitants: [
+          { name: 'The Canopy Weavers', desc: 'Graceful, stilt-walking nomads who harvest rising rain in silk chalices to brew luminous elixirs.' },
+          { name: 'Moth-Kin Archivists', desc: 'Iridescent winged creatures whose wing patterns record the stories whispered by the ascending rain.' }
+        ],
+        landmarks: [
+          { name: 'The Inverted Cataract', symbol: 'Upward rain', desc: 'A roaring waterfall that plunges upward from a turquoise sinkhole straight into the starry canopy.' },
+          { name: 'The Whispering Heartwood', symbol: 'Forgotten memories', desc: 'A hollow elder tree whose sap glows gold when touched, replaying lost dreams.' },
+          { name: 'Astral Crown Bridges', symbol: 'Bioluminescent forest', desc: 'Woven bridges of glowing indigo vines linking the highest observation nests.' }
+        ],
+        imagePrompt: 'Bioluminescent fantasy forest at night, glowing turquoise and violet raindrops falling upward into giant cosmic tree canopy, luminous mist, ethereal euphoria, intricate glowing flora, digital concept art --ar 16:9'
+      },
+      {
+        id: 'solis-speculum',
+        title: 'Speculum',
+        epithet: 'The Mirrored Dunes of the Sleeping Sun',
+        seed: 'DRM-9403',
+        dreamInput: 'A mirrored desert city inhabited by porcelain automatons guarding a sleeping sun resting inside a crystalline crater.',
+        moods: ['Surreal', 'Cosmic'],
+        surrealism: 88,
+        peril: 55,
+        palette: ['#FBBF24', '#E879F9', '#6366F1'],
+        overview: 'A vast desert of chrome-bright quartz dunes surrounding a stepped obsidian citadel where a miniature, slumbering star pulses inside a glass cradle.',
+        geography: 'Dunes of polished silver sand reflect the starry zenith so seamlessly that travelers feel suspended in deep space. Hot dry winds chime like tuned crystal bowls.',
+        laws: [
+          'Solar Heartbeat: Every forty minutes, the sleeping sun exhales a wave of golden warmth that turns sand dunes temporarily into liquid glass.',
+          'Symmetry Pact: No structure may be built without its exact inverted twin carved beneath the desert floor.',
+          'Silent Resonance: Spoken words crystallize into tiny geometric chimes that fall to the ground.'
+        ],
+        inhabitants: [
+          { name: 'The Porcelain Wardens', desc: 'Clockwork sentinels with gold-leaf kintsugi seams who polish the mirror dunes and tend the sleeping star.' },
+          { name: 'Mirage Cartographers', desc: 'Scholars who navigate by tracking false horizons created by the sun’s dream-radiance.' }
+        ],
+        landmarks: [
+          { name: 'The Cradle of Helion', symbol: 'Sleeping sun', desc: 'A colossal suspended astrolabe cradling a softly snoring miniature star.' },
+          { name: 'The Hall of Twice-Seen Spires', symbol: 'Mirrored desert city', desc: 'A colonnade of white marble towers whose reflections move independently.' },
+          { name: 'The Kiln of Whispers', symbol: 'Porcelain automatons', desc: 'An ancient sanctuary where broken wardens are repaired with molten starlight.' }
+        ],
+        imagePrompt: 'Surreal mirrored desert at twilight, chrome reflective sand dunes, white marble and obsidian citadel, porcelain clockwork guardians surrounding a glowing miniature sleeping sun in a glass cradle, gold and indigo palette, epic scale --ar 16:9'
+      }
+    ];
+
+    const SAMPLE_DREAMS = [
+      {
+        text: 'I was inside a colossal library carved into a hollow glacier where books fluttered like white owls and each page smelled like summer rain.',
+        moods: ['Lucid', 'Surreal'],
+        surrealism: 78,
+        peril: 24
+      },
+      {
+        text: 'Climbing an endless spiral staircase over a stormy purple ocean while lighthouse beams solidified into bridges beneath my feet.',
+        moods: ['Liminal', 'Eerie'],
+        surrealism: 72,
+        peril: 64
+      },
+      {
+        text: 'Floating through a city of paper lanterns drifting among Saturn’s rings, listening to whales singing through brass gramophones.',
+        moods: ['Cosmic', 'Euphoric'],
+        surrealism: 91,
+        peril: 18
+      },
+      {
